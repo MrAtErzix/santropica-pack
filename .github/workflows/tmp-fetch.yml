@@ -16,8 +16,7 @@ jobs:
         env:
           U: ${{ inputs.url }}
         run: |
-          curl -k -sS -L --max-time 120 -o fetched.bin -D headers.txt -w "HTTP %{http_code} size %{size_download}
-" "$U" || true
+          curl -k -sS -L --max-time 120 -o fetched.bin -D headers.txt -w "HTTP %{http_code} size %{size_download} end" "$U" || true
           cat headers.txt || true
           ls -l fetched.bin
           head -c 4 fetched.bin | xxd
