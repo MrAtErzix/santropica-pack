@@ -1,0 +1,18 @@
+name: tmp-net
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: TCP test
+        run: |
+          for hp in "185.9.145.109 2050" "185.9.145.109 30117" "185.9.145.109 22" "185.9.145.109 25565"; do
+            set -- $hp
+            timeout 8 bash -c "</dev/tcp/$1/$2" && echo "OPEN $1:$2" || echo "CLOSED $1:$2"
+          done
+          timeout 8 bash -c "</dev/tcp/143.peer.run/2050" && echo "OPEN 143.peer.run:2050" || echo "CLOSED 143.peer.run:2050"
+          curl -sS -m 15 -o /dev/null -w "panel %{http_code}\n" https://panel.gamely.pro/ || true
+          curl -sS -m 15 -o /dev/null -w "gamely %{http_code}\n" https://gamely.pro/status || true
